@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>场外回声 · 三视角预览</title>
+  <link rel="stylesheet" href="./style.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { min-height: 100vh; margin: 0; padding: 38px 20px; color: #f8edf2; background: radial-gradient(circle at 12% 12%, rgba(210,75,112,.26), transparent 30%), linear-gradient(145deg,#221720,#100d14 68%); font-family: Arial,"PingFang SC",sans-serif; }
+    .preview-title, .preview-grid { max-width: 1180px; margin: auto; }
+    .preview-title { margin-bottom: 24px; }
+    .preview-title span { color: #ef9aae; font: 700 11px/1 ui-monospace,monospace; letter-spacing: .2em; }
+    .preview-title h1 { margin: 8px 0 5px; font: 700 34px/1.2 Georgia,"Songti SC",serif; }
+    .preview-title p { margin: 0; color: #bdacb6; }
+    .preview-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 25px; align-items: start; }
+    .preview-grid > section { min-width: 0; }
+    .preview-grid .asf-panel { position: relative; inset: auto; width: 100%; max-height: none; overflow: visible; }
+    .preview-label { margin: 0 0 9px 5px; color: #d8c3ce; font-size: 13px; }
+    @media (max-width: 900px) { .preview-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="preview-title">
+    <span>AMBIENT SOCIAL FEED · 3 STANCES PER GENERATION</span>
+    <h1>场外回声 v0.3</h1>
+    <p>每次生成三篇：平衡、吹、黑；左侧豆瓣小组，右侧微博信息流。</p>
+  </header>
+  <main class="preview-grid" data-extension-id="ambient-social-feed">
+    <section><p class="preview-label">DOUBAN GROUP / 豆瓣小组</p><div id="douban"></div></section>
+    <section><p class="preview-label">WEIBO / 微博</p><div id="weibo"></div></section>
+  </main>
+  <script type="module">
+    import { renderFeed } from './src/render.js';
+
+    const doubanPosts = [
+      {
+        stance: 'balanced',
+        groupName: '生活里可爱的瞬间', groupIntro: '记录一些没有必要但很想记住的小事', memberCount: 286410,
+        title: '今天在便利店看到一个很像“重逢”的画面', author: 'momo', authorNote: '今天也有好好吃饭', time: '2026-08-15 02:17:43', edited: true,
+        body: '凌晨买咖啡，看见一个人攥着皱巴巴的电影票站在冰柜前。\n另一个人推门进来，他明明很快就认出来了，却装作只是在看饮料。最后两个人共撑一把伞走了。没有听清他们说什么，但莫名觉得有点好。',
+        stats: { responses: 84, likes: 1326, forwards: 19, collections: 207 },
+        replies: [
+          { author: '一颗海盐糖', authorNote: '', isOp: false, time: '02:21:08', text: '“很快认出来却装作看饮料”……成年人怎么连开心都这么小心。', likes: 488 },
+          { author: 'momo', authorNote: '', isOp: true, time: '02:25:31', text: '对！而且先到的那个人其实一直在看门口。', likes: 267 },
+          { author: '南方有雨', authorNote: '少熬夜', isOp: false, time: '02:33:19', text: '蹲一个当事人刷到帖子。', likes: 93 },
+        ],
+      },
+      {
+        stance: 'praise',
+        groupName: '人间关系观察所', groupIntro: '不急着下结论，先把事情说清楚', memberCount: 97532,
+        title: '我先吹为敬：行动比嘴诚实的人真的很难不心动', author: '折返跑选手', authorNote: '', time: '2026-08-15 09:42:10', edited: false,
+        body: '平时看起来什么都能处理，真遇到在意的人反而笨得很具体。嘴上说“顺路”，实际提前四十分钟到；不说想见，但每一件事都在往对方那里走。\n我知道有人会说嘴硬很累，可这种克制不是冷漠。他没有拿付出邀功，也没有把期待变成压力。至少在这件事里，我愿意夸一句：很体面，也很真。',
+        stats: { responses: 53, likes: 729, forwards: 8, collections: 166 },
+        replies: [
+          { author: '一只普通海鸥', authorNote: '', isOp: false, time: '09:48:02', text: '提前四十分钟已经说得很大声了，嘴硬只是字幕没跟上。', likes: 315 },
+          { author: '想吃桃子', authorNote: '', isOp: false, time: '10:01:44', text: '可以夸行动，但长期都让别人猜也挺消耗的，先观望。', likes: 521 },
+        ],
+      },
+      {
+        stance: 'critical', groupName: '八卦来了', groupIntro: '禁止造谣，允许合理吐槽', memberCount: 418203,
+        title: '有些“克制”是不是被滤镜美化过头了？', author: '今天也很清醒', authorNote: '', time: '2026-08-15 11:06:24', edited: false,
+        body: '同一件事，换个长得好看的人做就叫克制浪漫，普通人做是不是就叫不肯好好说话？\n提前到、绕远路当然可以夸，但一边付出一边死不承认，最后还得让对方负责解码，这种相处真的轻松吗。别急着磕，我只看到沟通成本很高。',
+        stats: { responses: 127, likes: 918, forwards: 42, collections: 76 },
+        replies: [
+          { author: '显微镜路人', authorNote: '', isOp: false, time: '11:09:41', text: '终于有人说了，浪漫叙事最擅长给沟通障碍镀金。', likes: 602 },
+          { author: '一杯温水', authorNote: '', isOp: false, time: '11:14:03', text: '也不用一棒子打死吧，至少他行动上没有逃。', likes: 349 },
+          { author: 'momo', authorNote: '', isOp: false, time: '11:17:58', text: '黑可以，别把“这一次没说出口”直接诊断成一辈子不会沟通。', likes: 288 },
+        ],
+      },
+    ];
+
+    const weiboPosts = [
+      {
+        stance: 'balanced',
+        author: '城市偶遇bot', handle: '@citymeet_bot', verified: true, time: '2分钟前', source: '微博网页版',
+        text: '投稿：凌晨便利店，先到的人捏着电影票等了很久。另一个人进门后，两个人都装得像偶遇。最后共撑一把伞走了。', topics: ['成年人克制的浪漫', '城市偶遇'],
+        stats: { reposts: 1382, comments: 496, likes: 12048 },
+        comments: [
+          { author: '薄荷气泡', handle: '@mintpop', verified: false, replyTo: '', text: '不是偶遇，是两个人都给自己留了台阶。', time: '1分钟前', likes: 892 },
+          { author: '电影散场以后', handle: '', verified: false, replyTo: '薄荷气泡', text: '而且他手里还是电影票……谁懂。', time: '刚刚', likes: 1530 },
+          { author: '不具名路人', handle: '', verified: false, replyTo: '', text: '嘴：顺路。人：提前四十分钟。', time: '刚刚', likes: 721 },
+        ],
+      },
+      {
+        stance: 'praise',
+        author: '没睡醒也要吃饭', handle: '@sleepymeal', verified: false, time: '今天 09:36', source: 'iPhone客户端',
+        text: '我宣布“顺路十一公里”可以进入本年度嘴硬式浪漫候选。不是因为绕路本身多伟大，而是他没有拿这件事要求任何回报。做了，等了，最后只说一句到了。这个行动力我先吹。', topics: ['嘴硬的人能有多嘴硬', '行动派'],
+        stats: { reposts: 204, comments: 116, likes: 3487 },
+        comments: [
+          { author: '香菜退退退', handle: '', verified: false, replyTo: '', text: '导航：您已严重偏离路线。本人：很顺。', time: '8分钟前', likes: 1204 },
+          { author: '今天不加班', handle: '', verified: false, replyTo: '', text: '十一公里不叫顺路，叫奔赴。', time: '5分钟前', likes: 976 },
+          { author: '拒绝猜谜', handle: '', verified: false, replyTo: '', text: '吹归吹，希望下一步是学会好好说话。', time: '3分钟前', likes: 431 },
+        ],
+      },
+      {
+        stance: 'critical', author: '互联网去魅中心', handle: '@no_filter_today', verified: true, time: '今天 11:20', source: '微博网页版',
+        text: '热搜又在把“什么都不说、让别人猜”包装成高级感了。提前四十分钟值得肯定，长期嘴硬不值得神化。长得好看叫克制，换个人估计评论区已经骂冷暴力预备役。滤镜能不能先摘一下？', topics: ['浪漫叙事双标现场'],
+        stats: { reposts: 963, comments: 1408, likes: 7612 },
+        comments: [
+          { author: '锐评机器', handle: '', verified: false, replyTo: '', text: '一些人的沟通能力，全靠网友做阅读理解。', time: '4分钟前', likes: 2031 },
+          { author: '小狗不懂', handle: '', verified: false, replyTo: '锐评机器', text: '但这次当事人也没抱怨啊，网友先替人累上了。', time: '3分钟前', likes: 1188 },
+          { author: '温柔观察员', handle: '', verified: false, replyTo: '', text: '可以批评嘴硬，别顺手把一次笨拙上升成人格判决。', time: '2分钟前', likes: 1564 },
+        ],
+      },
+    ];
+
+    function mount(target, mode, posts) {
+      const panel = document.createElement('div'); panel.className = 'asf-panel';
+      const header = document.createElement('header'); header.className = 'asf-header';
+      const heading = document.createElement('div');
+      const eyebrow = document.createElement('span'); eyebrow.className = 'asf-eyebrow'; eyebrow.textContent = 'AMBIENT FEED';
+      const title = document.createElement('h2'); title.textContent = '场外回声';
+      const subtitle = document.createElement('p'); subtitle.textContent = '每次生成 3 篇：平衡、吹、黑';
+      heading.append(eyebrow,title,subtitle); header.append(heading);
+      const status = document.createElement('p'); status.className = 'asf-status'; status.dataset.kind = 'success'; status.textContent = '生成完成。3 篇结果均未写入聊天上下文。';
+      const output = document.createElement('div'); output.className = 'asf-output'; output.append(renderFeed(posts, mode));
+      panel.append(header,status,output); document.getElementById(target).append(panel);
+    }
+    mount('douban','forum',doubanPosts);
+    mount('weibo','weibo',weiboPosts);
+  </script>
+</body>
+</html>

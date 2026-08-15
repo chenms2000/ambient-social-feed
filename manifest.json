@@ -1,0 +1,17 @@
+{
+  "display_name": "Ambient Social Feed / 场外回声",
+  "loading_order": 10,
+  "dependencies": [],
+  "js": "index.js",
+  "author": "chenms2000",
+  "version": "0.3.1",
+  "homePage": "https://github.com/chenms2000/ambient-social-feed",
+  "auto_update": true,
+  "hooks": {
+    "activate": "onActivate",
+    "disable": "onDeactivate",
+    "clean": "onDeactivate"
+  },
+  "css": "style.css",
+  "minimum_client_version": "1.18.0"
+}

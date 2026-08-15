@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "ambient-social-feed",
+  "displayName": "Ambient Social Feed / 场外回声",
+  "author": "Codex",
+  "version": "0.3.1",
+  "minimumClientVersion": "1.18.0",
+  "loadingOrder": 10,
+  "withCss": true,
+  "autoUpdate": false,
+  "requirements": [
+    {
+      "id": "host-context",
+      "owner": "sillytavern",
+      "symbol": "SillyTavern.getContext",
+      "required": true,
+      "fallback": null
+    },
+    {
+      "id": "raw-generation",
+      "owner": "sillytavern",
+      "symbol": "SillyTavern.getContext().generateRaw",
+      "required": true,
+      "fallback": null
+    },
+    {
+      "id": "character-card-fields",
+      "owner": "sillytavern",
+      "symbol": "SillyTavern.getContext().getCharacterCardFields",
+      "required": true,
+      "fallback": null
+    },
+    {
+      "id": "extension-settings",
+      "owner": "sillytavern",
+      "symbol": "SillyTavern.getContext().extensionSettings",
+      "required": true,
+      "fallback": null
+    }
+  ]
+}

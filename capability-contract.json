@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "minimum": {
+    "sillytavern": "1.18.0",
+    "tavernHelper": null
+  },
+  "requirements": [
+    {
+      "id": "host-context",
+      "owner": "sillytavern",
+      "symbol": "SillyTavern.getContext",
+      "required": true,
+      "fallback": null
+    },
+    {
+      "id": "raw-generation",
+      "owner": "sillytavern",
+      "symbol": "SillyTavern.getContext().generateRaw",
+      "required": true,
+      "fallback": null
+    },
+    {
+      "id": "character-card-fields",
+      "owner": "sillytavern",
+      "symbol": "SillyTavern.getContext().getCharacterCardFields",
+      "required": true,
+      "fallback": null
+    },
+    {
+      "id": "extension-settings",
+      "owner": "sillytavern",
+      "symbol": "SillyTavern.getContext().extensionSettings",
+      "required": true,
+      "fallback": null
+    }
+  ]
+}
